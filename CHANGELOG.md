@@ -3,6 +3,13 @@
 Each released version is a git tag `v<version>`; mods name the version they use (see
 `plugin/skills/oni-modding/reference/toolbox-versions.md`).
 
+## Unreleased
+
+- The Workshop publisher: a change note may name the options it is about, `<Option>[+<Option>].<topic>.<kind>.md`.
+  `CHANGELOG.md` keeps them in a comment at the end of the line, for a mod that shows its changes beside its options; the
+  Workshop text and git's messages do not. Two more kinds: `removed`, with its own heading, and `default` (a changed
+  default), listed under Changed. Notes without options work as before.
+
 ## 0.15.1 (2026-12-22)
 
 - `accept --parallel` works when oniprobe runs as a dotnet tool: its workers were started as `dotnet accept`, which does

@@ -29,11 +29,11 @@ internal static class WhatsNewCommand
         {
             output.WriteLine("  (none)");
         }
-        foreach ((string kind, string heading) in ChangeKinds.All)
+        foreach ((string heading, IReadOnlyList<string> kinds) in ChangeKinds.Headings)
         {
-            foreach (string line in ChangeNote.LinesOfKind(notes, kind))
+            foreach ((ChangeNote note, string line) in ChangeNote.Under(notes, kinds))
             {
-                output.WriteLine($"  [{heading}] {line}");
+                output.WriteLine($"  [{heading}] {line}{(note.Options.Length > 0 ? $" ({note.Options})" : "")}");
             }
         }
 

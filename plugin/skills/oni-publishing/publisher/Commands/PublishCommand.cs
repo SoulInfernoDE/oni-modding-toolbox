@@ -46,7 +46,9 @@ internal static class PublishCommand
         }
         // Refused before the release commit: a picture Steam would not take stops nothing half done.
         IReadOnlyList<GalleryImage>? gallery = WorkshopGallery.Read(mod.WorkshopFolder);
-        string section = ReleaseNotes.ChangelogSection(version, DateTime.Now, notes, options.ChangeNote);
+        DateTime day = DateTime.Now;
+        string section = ReleaseNotes.ChangelogSection(version, day, notes, options.ChangeNote, marks: true);
+        string message = ReleaseNotes.ChangelogSection(version, day, notes, options.ChangeNote, marks: false);
         string workshopNote = ReleaseNotes.WorkshopNote(version, notes, options.ChangeNote);
 
         IReadOnlyList<string> commits = git.Run("log", "--no-merges", "--format=  %h %s", lastTag is null ? "HEAD" : $"{lastTag}..HEAD");
@@ -64,7 +66,7 @@ internal static class PublishCommand
         // Release commit and tag first, so the build carries the version from the tag. Taken back if anything fails below.
         if (!options.DryRun)
         {
-            CommitRelease(git, tag, section, notes);
+            CommitRelease(git, tag, section, message, notes);
         }
         ulong itemId;
         bool isNew;
@@ -159,7 +161,7 @@ internal static class PublishCommand
         Warning.Write(why);
     }
 
-    private static void CommitRelease(Git git, string tag, string section, IReadOnlyList<ChangeNote> notes)
+    private static void CommitRelease(Git git, string tag, string section, string message, IReadOnlyList<ChangeNote> notes)
     {
         Changelog.AddSection(git.Repo, section);
         foreach (ChangeNote note in notes)
@@ -167,8 +169,8 @@ internal static class PublishCommand
             git.Run("rm", "--quiet", "--", note.File);
         }
         git.Run("add", "--", Changelog.FileName);
-        git.Run("commit", "--quiet", "-m", $"Release {tag}", "-m", section);
-        git.Run("tag", "-a", tag, "-m", tag, "-m", section);
+        git.Run("commit", "--quiet", "-m", $"Release {tag}", "-m", message);
+        git.Run("tag", "-a", tag, "-m", tag, "-m", message);
     }
 
     private static void TakeBackRelease(Git git, string tag)

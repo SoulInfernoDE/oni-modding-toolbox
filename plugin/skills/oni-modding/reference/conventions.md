@@ -168,8 +168,9 @@ it off, saved data that survives removal.
    game member against the decompiled game, not memory.
 9. **Test and document.** A piloted test in `tools/tests/<Id>Test.cs` only where one is wanted (see [Tests](#tests));
    a row in the mod's feature list; a design file for a big feature.
-10. **Change note.** Anything a player would notice adds `changes/<topic>.<kind>.md` (kind `new`, `changed`, `fixed`)
-   in the same commit: one plain line for players. See Versions below.
+10. **Change note.** Anything a player would notice adds `changes/<topic>.<kind>.md` (kind `new`, `changed`, `fixed`,
+   `removed`, `default`) in the same commit: one plain line for players. In a mod that shows its changes in its options
+   window, the name starts with the options it is about: `<Option>[+<Option>].<topic>.<kind>.md`. See Versions below.
 
 ## Project rules
 

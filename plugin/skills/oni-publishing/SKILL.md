@@ -43,8 +43,15 @@ device (a Steam Deck) may be disconnected. Ask them to close it first.
   It goes into the DLL and the shipped `mod_info.yaml`; the source `mod_info.yaml` has no version line. The mod logs it
   at load (`ModVersion.Current`).
 - **Change notes wait in `changes/`**, one file per player-visible change, added in the same commit as the change:
-  `<topic>.<kind>.md`, kind `new`, `changed` or `fixed`, one plain line for players (more lines if needed). Separate
-  files, so agents pushing in parallel never conflict. Internal work (tests, docs, refactors) adds none.
+  `<topic>.<kind>.md`, one plain line for players (more lines if needed). Separate files, so agents pushing in parallel
+  never conflict. Internal work (tests, docs, refactors) adds none.
+  - Kinds: `new`, `changed`, `fixed`, `removed` (an option or feature that is gone) and `default` (a default that
+    changed; players read it under Changed).
+  - A mod that shows its changes beside its options (Gravitas Toolkit) names them first:
+    `<Option>[+<Option>].<topic>.<kind>.md`, the options' property names, as in `PcHud+SteamDeck.pins.fixed.md`.
+    `CHANGELOG.md` keeps them in a comment at the end of the line (`<!-- PcHud+SteamDeck -->`, `<!-- Darkness default -->`),
+    which the mod reads and no reader sees; the Workshop text and git's messages leave them out. A note about no option
+    keeps the short name.
 - **The release picks the version:** a minor step when a note is `new`, a patch step otherwise; `--bump major` (1.0.0
   on release day) or `--version x.y.z` to choose. Pre-release builds stay 0.x.
 - **What is new since the last release:** `whats-new` lists the commits on `origin/main` since the last tag, the
