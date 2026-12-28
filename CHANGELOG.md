@@ -3,7 +3,7 @@
 Each released version is a git tag `v<version>`; mods name the version they use (see
 `plugin/skills/oni-modding/reference/toolbox-versions.md`).
 
-## Unreleased
+## 0.16.0 (2026-12-27)
 
 - The Workshop publisher: a change note may name the options it is about, `<Option>[+<Option>].<topic>.<kind>.md`.
   `CHANGELOG.md` keeps them in a comment at the end of the line, for a mod that shows its changes beside its options; the
